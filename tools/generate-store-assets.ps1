@@ -14,7 +14,7 @@ Add-Type -AssemblyName System.Drawing
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 
 function New-StickyImage {
-    param([int]$Width, [int]$Height, [string]$Path, [bool]$Background)
+    param([int]$Width, [int]$Height, [string]$OutFile, [bool]$Background)
 
     $bmp = New-Object System.Drawing.Bitmap($Width, $Height)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -35,21 +35,21 @@ function New-StickyImage {
     $radius = $size * 0.10
     $header = $size * 0.22
 
-    $path = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $shape = New-Object System.Drawing.Drawing2D.GraphicsPath
     $d = $radius * 2
-    $path.AddArc($x, $y, $d, $d, 180, 90)
-    $path.AddArc($x + $size - $d, $y, $d, $d, 270, 90)
-    $path.AddArc($x + $size - $d, $y + $size - $d, $d, $d, 0, 90)
-    $path.AddArc($x, $y + $size - $d, $d, $d, 90, 90)
-    $path.CloseFigure()
+    $shape.AddArc($x, $y, $d, $d, 180, 90)
+    $shape.AddArc($x + $size - $d, $y, $d, $d, 270, 90)
+    $shape.AddArc($x + $size - $d, $y + $size - $d, $d, $d, 0, 90)
+    $shape.AddArc($x, $y + $size - $d, $d, $d, 90, 90)
+    $shape.CloseFigure()
 
     $body = New-Object System.Drawing.SolidBrush(
         [System.Drawing.Color]::FromArgb(255, 255, 243, 176))
-    $g.FillPath($body, $path)
+    $g.FillPath($body, $shape)
     $body.Dispose()
 
     $clip = $g.Clip
-    $g.SetClip($path)
+    $g.SetClip($shape)
     $head = New-Object System.Drawing.SolidBrush(
         [System.Drawing.Color]::FromArgb(255, 247, 220, 111))
     $g.FillRectangle($head, $x, $y, $size, $header)
@@ -65,11 +65,11 @@ function New-StickyImage {
     $line.Dispose()
     $g.Clip = $clip
 
-    $bmp.Save($Path, [System.Drawing.Imaging.ImageFormat]::Png)
+    $bmp.Save($OutFile, [System.Drawing.Imaging.ImageFormat]::Png)
     $g.Dispose()
     $bmp.Dispose()
-    $path.Dispose()
-    Write-Host "Created $Path"
+    $shape.Dispose()
+    Write-Host "Created $OutFile"
 }
 
 # Tiles get the dark background so the yellow sticky stands out in Start;
