@@ -92,7 +92,7 @@ public partial class App : System.Windows.Application
             Data.Notes.Add(welcome);
             SaveNow();
             ShowSticky(welcome, focus: false);
-            _tray?.ShowBalloonTip(4000, "Simple Sticky",
+            _tray?.ShowBalloonTip(4000, "Sticky42",
                 Strings.TrayTip(Data.Settings.Hotkey.Display),
                 Forms.ToolTipIcon.Info);
         }
@@ -135,7 +135,7 @@ public partial class App : System.Windows.Application
         _tray = new Forms.NotifyIcon
         {
             Icon = IconFactory.CreateTrayIcon(),
-            Text = "Simple Sticky",
+            Text = "Sticky42",
             Visible = true,
             ContextMenuStrip = menu
         };
@@ -193,7 +193,7 @@ public partial class App : System.Windows.Application
     public void ConfirmDeleteSticky(StickyNote note)
     {
         var result = System.Windows.MessageBox.Show(
-            Strings.DeleteConfirm, "Simple Sticky",
+            Strings.DeleteConfirm, "Sticky42",
             MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (result != MessageBoxResult.Yes)
             return;

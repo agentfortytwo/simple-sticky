@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds the Microsoft Store MSIX package for Simple Sticky.
+  Builds the Microsoft Store MSIX package for Sticky42.
 
 .DESCRIPTION
   Publishes the app self-contained (folder layout, not single-file, so the

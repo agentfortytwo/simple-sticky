@@ -1,7 +1,7 @@
 # Store listing texts
 
 
-**Name:** Simple Sticky
+**Name:** Sticky42
 
 **Short description:**
 Sticky notes, but truly simple: one shortcut (Ctrl+Alt+N) opens a new sticky
@@ -10,7 +10,7 @@ stays until you explicitly delete it. No accounts, no cloud, no distractions.
 All notes stay locally on your PC.
 
 **Description:**
-Simple Sticky is the sticky-notes app for everyone who finds other note apps
+Sticky42 is the sticky-notes app for everyone who finds other note apps
 too much.
 
 - **One shortcut is enough:** Ctrl+Alt+N (customizable) opens a new sticky

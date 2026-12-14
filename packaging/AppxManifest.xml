@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Microsoft Store (MSIX) package manifest for Simple Sticky.
+  Microsoft Store (MSIX) package manifest for Sticky42.
 
   The __PLACEHOLDER__ values are replaced by tools/build-msix.ps1.
   Identity name, publisher and publisher display name MUST exactly match the
@@ -22,7 +22,7 @@
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Simple Sticky</DisplayName>
+    <DisplayName>Sticky42</DisplayName>
     <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -42,7 +42,7 @@
                  Executable="SimpleSticky.exe"
                  EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Simple Sticky"
+        DisplayName="Sticky42"
         Description="Simple sticky notes for Windows. Press Ctrl+Alt+N anywhere to capture a thought."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -60,7 +60,7 @@
                            EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="SimpleStickyStartup"
                                Enabled="true"
-                               DisplayName="Simple Sticky" />
+                               DisplayName="Sticky42" />
         </desktop:Extension>
 
         <!-- Allows launching the packaged app as "simple-sticky" from a terminal. -->

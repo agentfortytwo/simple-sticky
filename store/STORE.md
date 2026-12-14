@@ -1,6 +1,6 @@
-# Simple Sticky — Microsoft Store submission
+# Sticky42 — Microsoft Store submission
 
-Everything needed to publish Simple Sticky as an MSIX app in the Microsoft
+Everything needed to publish Sticky42 as an MSIX app in the Microsoft
 Store. Microsoft re-signs the package after certification, so no code-signing
 certificate is required and users see no SmartScreen warning.
 
@@ -10,7 +10,7 @@ certificate is required and users see no SmartScreen warning.
    (start there, not via the legacy paid flow). Individual accounts verify
    with a government ID + selfie.
 2. In Partner Center: **Apps and games → New product → MSIX or PWA app**,
-   enter **Simple Sticky**, check availability, reserve the name.
+   enter **Sticky42**, check availability, reserve the name.
    The reservation is held for 3 months.
 3. Open the product → **Product management → Product identity** and copy the
    three values into `store/store-identity.json` (copy
@@ -60,7 +60,7 @@ Recommended set, captured from the running app:
 
 Paste this into the submission so the reviewer understands the app:
 
-> Simple Sticky is a local sticky-notes app. It has no account, no sign-in
+> Sticky42 is a local sticky-notes app. It has no account, no sign-in
 > and makes no network requests; all notes are stored locally on the device.
 > Press Ctrl+Alt+N anywhere in Windows to create a new sticky (global hotkey,
 > changeable in the overview window). The app runs in the system tray;

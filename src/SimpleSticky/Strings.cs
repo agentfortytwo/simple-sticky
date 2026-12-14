@@ -17,7 +17,7 @@ public static class Strings
     public static string DeleteConfirm => "Permanently delete this sticky?";
     public static string AlwaysOnTop => "Always on top";
     public static string Color => "Color";
-    public static string Exit => "Quit Simple Sticky";
+    public static string Exit => "Quit Sticky42";
     public static string Autostart => "Start automatically with Windows";
     public static string HotkeyLabel => "Keyboard shortcut for a new sticky:";
     public static string HotkeyHint =>
@@ -27,10 +27,10 @@ public static class Strings
     public static string LocalOnly => "All stickies stay locally on this PC.";
     public static string CtrlClickLink => "Ctrl + click opens the link";
     public static string TrayTip(string hotkey) =>
-        $"Simple Sticky is running in the background. {hotkey} creates a new sticky.";
+        $"Sticky42 is running in the background. {hotkey} creates a new sticky.";
 
     public static string WelcomeText(string hotkey) =>
-        $"Welcome to Simple Sticky!\n\n• {hotkey} creates a new sticky anytime.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
+        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
 
     public static string ColorName(string key) => key;
 }

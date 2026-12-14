@@ -12,7 +12,7 @@
     <AssemblyName>SimpleSticky</AssemblyName>
     <RootNamespace>SimpleSticky</RootNamespace>
     <Version>0.1.0</Version>
-    <Product>Simple Sticky</Product>
+    <Product>Sticky42</Product>
     <Description>Very simple sticky notes for Windows.</Description>
     <!-- Allows compiling the Windows target on non-Windows machines too. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>

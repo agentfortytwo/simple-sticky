@@ -1,4 +1,4 @@
-# Simple Sticky
+# Sticky42
 
 Very simple sticky notes for Windows 10/11. No account, no cloud, no clutter —
 just stickies that stay until you delete them.

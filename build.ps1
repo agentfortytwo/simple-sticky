@@ -1,4 +1,4 @@
-# Builds Simple Sticky on Windows: tests, portable single-file exe,
+# Builds Sticky42 on Windows: tests, portable single-file exe,
 # portable zip, (if Inno Setup 6 is installed) the per-user installer,
 # and (if the Windows SDK is installed) the Microsoft Store MSIX package.
 $ErrorActionPreference = "Stop"

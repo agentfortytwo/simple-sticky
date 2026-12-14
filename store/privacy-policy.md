@@ -1,8 +1,8 @@
-# Privacy Policy — Simple Sticky
+# Privacy Policy — Sticky42
 
 _Last updated: 2026-12-14_
 
-Simple Sticky is a local sticky-notes app for Windows. It is designed so that
+Sticky42 is a local sticky-notes app for Windows. It is designed so that
 your notes never leave your device.
 
 ## What data the app stores
@@ -15,7 +15,7 @@ your notes never leave your device.
 
 ## What data the app collects or transmits
 
-None. Simple Sticky has no user accounts, no analytics, no advertising, no
+None. Sticky42 has no user accounts, no analytics, no advertising, no
 tracking and no cloud synchronization. The app makes no network requests of
 its own. When you click a link inside a note, it opens in your default web
 browser, which is then subject to that website's privacy policy.
