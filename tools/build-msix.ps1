@@ -80,7 +80,7 @@ if (-not $makeappx) {
     throw 'makeappx.exe not found. Install the Windows 10/11 SDK.'
 }
 
-$msix = Join-Path $artifacts "SimpleSticky_${Version}_x64.msix"
+$msix = Join-Path $artifacts "Sticky42_${Version}_x64.msix"
 & $makeappx.FullName pack /d $staging /p $msix /o
 if ($LASTEXITCODE -ne 0) { throw 'makeappx pack failed' }
 

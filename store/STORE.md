@@ -23,7 +23,7 @@ certificate is required and users see no SmartScreen warning.
 ## Build the package
 
 ```powershell
-./tools/build-msix.ps1            # -> artifacts/SimpleSticky_0.1.0.0_x64.msix
+./tools/build-msix.ps1            # -> artifacts/Sticky42_0.1.0.0_x64.msix
 ```
 
 The GitHub Actions workflow also produces the `.msix` in the `SimpleSticky`
