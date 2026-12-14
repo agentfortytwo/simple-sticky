@@ -54,6 +54,15 @@ jobs:
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc "/DMyAppVersion=$version" installer/SimpleSticky.iss
 
+      - name: Build Microsoft Store MSIX package
+        shell: pwsh
+        run: |
+          $version = "0.1.0.0"
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $version = $env:GITHUB_REF_NAME.TrimStart("v") + ".0"
+          }
+          ./tools/build-msix.ps1 -Version $version
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
