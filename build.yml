@@ -1,1 +1,73 @@
-test
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Generate icon
+        shell: pwsh
+        run: ./tools/generate-icon.ps1
+
+      - name: Test
+        run: dotnet test tests/SimpleSticky.Core.Tests -c Release
+
+      - name: Publish portable single-file exe
+        run: >
+          dotnet publish src/SimpleSticky -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          Compress-Archive -Path publish/SimpleSticky.exe `
+            -DestinationPath artifacts/SimpleSticky-portable.zip -Force
+
+      - name: Build per-user installer (no admin rights)
+        shell: pwsh
+        run: |
+          $version = "0.1.0"
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $version = $env:GITHUB_REF_NAME.TrimStart("v")
+          }
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DMyAppVersion=$version" installer/SimpleSticky.iss
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleSticky
+          path: artifacts/
+
+      - name: Create release for tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            artifacts/SimpleSticky-Setup.exe `
+            artifacts/SimpleSticky-portable.zip `
+            --title "Simple Sticky $env:GITHUB_REF_NAME" `
+            --generate-notes
