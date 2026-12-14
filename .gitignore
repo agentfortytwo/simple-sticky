@@ -14,3 +14,6 @@ src/SimpleSticky/Assets/app.ico
 *.suo
 Thumbs.db
 Desktop.ini
+
+# Generated Store tile assets (see tools/generate-store-assets.ps1)
+packaging/Assets/

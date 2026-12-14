@@ -1,5 +1,6 @@
 # Builds Simple Sticky on Windows: tests, portable single-file exe,
-# portable zip, and (if Inno Setup 6 is installed) the per-user installer.
+# portable zip, (if Inno Setup 6 is installed) the per-user installer,
+# and (if the Windows SDK is installed) the Microsoft Store MSIX package.
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -29,6 +30,13 @@ if ($iscc) {
     if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
 } else {
     Write-Warning "Inno Setup 6 not found - skipping installer. Portable zip is ready."
+}
+
+# Microsoft Store package (needs the Windows SDK for makeappx).
+try {
+    & "$PSScriptRoot\tools\build-msix.ps1"
+} catch {
+    Write-Warning "MSIX build skipped: $_"
 }
 
 Write-Host "Done. Artifacts:"

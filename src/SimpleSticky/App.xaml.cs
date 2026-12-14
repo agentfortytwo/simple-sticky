@@ -29,7 +29,10 @@ public partial class App : System.Windows.Application
         base.OnStartup(e);
 
         var args = e.Args.Select(a => a.ToLowerInvariant()).ToHashSet();
-        var background = args.Contains("--background");
+        // Packaged (Store) builds are launched by the StartupTask without
+        // arguments, so detect that activation kind as a background start too.
+        var background = args.Contains("--background") ||
+                         Autostart.LaunchedByStartupTask;
 
         // Single instance: a second launch just asks the first to show itself.
         _mutex = new Mutex(initiallyOwned: true, MutexName, out var isFirstInstance);

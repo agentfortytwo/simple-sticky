@@ -60,6 +60,23 @@ public partial class OverviewWindow : Window
 
         foreach (var note in notes)
             CardsPanel.Children.Add(BuildCard(note));
+
+        _ = SyncAutostartCheckBoxAsync();
+    }
+
+    /// <summary>
+    /// In the Store version the real autostart state lives in Windows
+    /// (StartupTask) and can differ from our setting, e.g. when the user
+    /// disabled it in Task Manager. Reflect the actual state.
+    /// </summary>
+    private async Task SyncAutostartCheckBoxAsync()
+    {
+        var enabled = await Autostart.GetEnabledAsync();
+        if (enabled is null || AutostartBox.IsChecked == enabled)
+            return;
+        _loading = true;
+        AutostartBox.IsChecked = enabled;
+        _loading = false;
     }
 
     private Border BuildCard(StickyNote note)
