@@ -1,0 +1,29 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimpleSticky.Core", "src\SimpleSticky.Core\SimpleSticky.Core.csproj", "{F9C06192-772B-4DF9-8590-FAC05A28F9B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimpleSticky", "src\SimpleSticky\SimpleSticky.csproj", "{FC5180E2-031E-4B30-9554-C7A8408E2A1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimpleSticky.Core.Tests", "tests\SimpleSticky.Core.Tests\SimpleSticky.Core.Tests.csproj", "{387FDE5B-BE93-4A6C-A570-57F117D45495}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F9C06192-772B-4DF9-8590-FAC05A28F9B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9C06192-772B-4DF9-8590-FAC05A28F9B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9C06192-772B-4DF9-8590-FAC05A28F9B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9C06192-772B-4DF9-8590-FAC05A28F9B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC5180E2-031E-4B30-9554-C7A8408E2A1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC5180E2-031E-4B30-9554-C7A8408E2A1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC5180E2-031E-4B30-9554-C7A8408E2A1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC5180E2-031E-4B30-9554-C7A8408E2A1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{387FDE5B-BE93-4A6C-A570-57F117D45495}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{387FDE5B-BE93-4A6C-A570-57F117D45495}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{387FDE5B-BE93-4A6C-A570-57F117D45495}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{387FDE5B-BE93-4A6C-A570-57F117D45495}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

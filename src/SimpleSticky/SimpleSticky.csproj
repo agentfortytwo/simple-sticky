@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SimpleSticky</AssemblyName>
+    <RootNamespace>SimpleSticky</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>Simple Sticky</Product>
+    <Description>Very simple sticky notes for Windows.</Description>
+    <!-- Allows compiling the Windows target on non-Windows machines too. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationIcon Condition="Exists('Assets\app.ico')">Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SimpleSticky.Core\SimpleSticky.Core.csproj" />
+    <!-- Avoid WPF/WinForms type ambiguities (Button, Application, ...).
+         WinForms is only used fully-qualified for the tray icon. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+</Project>

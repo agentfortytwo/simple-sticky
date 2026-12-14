@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+publish/
+artifacts/
+*.user
+
+# Generated icon (see tools/generate-icon.ps1)
+src/SimpleSticky/Assets/app.ico
+
+# IDE / OS
+.vs/
+.idea/
+*.suo
+Thumbs.db
+Desktop.ini
