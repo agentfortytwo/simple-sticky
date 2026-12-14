@@ -1,37 +1,5 @@
 # Store listing texts
 
-## Deutsch
-
-**Name:** Simple Sticky
-
-**Kurzbeschreibung (max. 1000 Zeichen):**
-Sticky Notes, aber wirklich einfach: Ein Tastendruck (Strg+Alt+N) öffnet
-überall in Windows ein neues Sticky. Text und Links eintragen, Fenster
-schließen, fertig — das Sticky bleibt erhalten, bis du es ausdrücklich
-löschst. Keine Konten, keine Cloud, keine Ablenkung. Alle Notizen bleiben
-lokal auf deinem PC.
-
-**Beschreibung:**
-Simple Sticky ist die Haftnotiz-App für alle, denen andere Notiz-Apps zu viel
-sind.
-
-- **Ein Tastendruck genügt:** Strg+Alt+N (frei einstellbar) öffnet von
-  überall ein neues Sticky — auch wenn die App nur im Hintergrund läuft.
-- **Text und Links:** Einfach lostippen. Links werden automatisch erkannt
-  und lassen sich per Klick öffnen.
-- **Nichts geht verloren:** Stickies merken sich Position und Größe, öffnen
-  sich nach einem Neustart wieder und bleiben, bis du sie ausdrücklich
-  löschst. Das X versteckt ein Sticky nur.
-- **Übersicht mit Suche:** Alle Stickies auf einen Blick, durchsuchbar.
-- **Sieben ruhige Farben** und ein „Immer im Vordergrund“-Schalter pro Sticky.
-- **Privat per Design:** Kein Konto, keine Cloud, kein Tracking. Alle Daten
-  liegen lokal auf deinem Gerät.
-- **Leise im Hintergrund:** Tray-Symbol und optionaler Autostart.
-
-**Suchbegriffe:** sticky notes, haftnotizen, notizen, memo, erinnerung,
-desktop notizen, quick notes
-
-## English
 
 **Name:** Simple Sticky
 

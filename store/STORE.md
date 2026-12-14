@@ -38,13 +38,13 @@ Bump `-Version` for every submission; the last part must stay `0`
 | --- | --- |
 | Category | Productivity |
 | Price | Free |
-| Markets | All (or start with Germany + English-speaking markets) |
+| Markets | All |
 | Age rating | Complete the questionnaire; no objectionable content → expected 3+/Everyone |
 | Privacy policy | URL of the published `privacy-policy.md` |
 | Support contact | Your support email/website |
 | System requirements | Windows 10 version 1809 (build 17763) or later, x64 |
 
-Listing texts (German + English) are in `store/listing.md`.
+Listing texts are in `store/listing.md`.
 
 ### Screenshots
 
