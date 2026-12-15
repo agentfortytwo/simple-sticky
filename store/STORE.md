@@ -41,7 +41,7 @@ Bump `-Version` for every submission; the last part must stay `0`
 | Markets | All |
 | Age rating | Complete the questionnaire; no objectionable content → expected 3+/Everyone |
 | Privacy policy | URL of the published `privacy-policy.md` |
-| Support contact | agentfortytwo@icloud.com |
+| Support contact | https://github.com/agentfortytwo/simple-sticky/issues |
 | System requirements | Windows 10 version 1809 (build 17763) or later, x64 |
 
 Listing texts are in `store/listing.md`.

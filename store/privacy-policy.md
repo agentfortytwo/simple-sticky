@@ -30,5 +30,5 @@ browser, which is then subject to that website's privacy policy.
 
 ## Contact
 
-If you have any questions, feel free to contact me at:
-[agentfortytwo@icloud.com](mailto:agentfortytwo@icloud.com)
+If you have any questions, please open an issue at:
+<https://github.com/agentfortytwo/simple-sticky/issues>
