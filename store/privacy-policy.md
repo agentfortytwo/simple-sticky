@@ -1,6 +1,6 @@
 # Privacy Policy — Sticky42
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
 
 Sticky42 is a local sticky-notes app for Windows. It is designed so that
 your notes never leave your device.
@@ -30,5 +30,5 @@ browser, which is then subject to that website's privacy policy.
 
 ## Contact
 
-Questions about this policy: _[add your contact email or website here before
-publishing]_
+If you have any questions, feel free to contact me at:
+[agentfortytwo@icloud.com](mailto:agentfortytwo@icloud.com)
