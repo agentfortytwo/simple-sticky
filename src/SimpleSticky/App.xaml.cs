@@ -17,6 +17,7 @@ public partial class App : System.Windows.Application
     private Forms.NotifyIcon? _tray;
     private OverviewWindow? _overview;
     private DispatcherTimer? _saveTimer;
+    private DispatcherTimer? _trayClickTimer;
     private Mutex? _mutex;
     private EventWaitHandle? _showEvent;
     private bool _isFirstRun;
@@ -151,7 +152,31 @@ public partial class App : System.Windows.Application
             Visible = true,
             ContextMenuStrip = menu
         };
-        _tray.DoubleClick += (_, _) => Dispatcher.BeginInvoke(ShowOverview);
+        // Single click creates a new sticky, double click opens the
+        // overview. A short timer tells the two apart: the single-click
+        // action only runs when no second click follows in time.
+        _tray.MouseClick += (_, e) =>
+        {
+            if (e.Button != Forms.MouseButtons.Left)
+                return;
+            _trayClickTimer?.Stop();
+            _trayClickTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(
+                    Forms.SystemInformation.DoubleClickTime)
+            };
+            _trayClickTimer.Tick += (_, _) =>
+            {
+                _trayClickTimer?.Stop();
+                CreateSticky();
+            };
+            _trayClickTimer.Start();
+        };
+        _tray.DoubleClick += (_, _) =>
+        {
+            _trayClickTimer?.Stop();
+            Dispatcher.BeginInvoke(ShowOverview);
+        };
     }
 
     public StickyWindow CreateSticky()
