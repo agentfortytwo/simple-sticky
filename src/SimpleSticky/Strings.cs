@@ -32,5 +32,17 @@ public static class Strings
     public static string WelcomeText(string hotkey) =>
         $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
 
+    public static string HideAll => "Hide all stickies";
+    public static string ShowAll => "Show all stickies";
+    public static string About => "About Sticky42";
+    public static string Website => "Website";
+    public static string PrivacyPolicy => "Privacy policy";
+    public static string Support => "Support";
+    public static string Copyright =>
+        "© 2026 AgentFortyTwo. All rights reserved.";
+    public static string AboutText =>
+        "Very simple sticky notes for Windows. No account, no cloud — " +
+        "your stickies stay locally on this PC.";
+
     public static string ColorName(string key) => key;
 }

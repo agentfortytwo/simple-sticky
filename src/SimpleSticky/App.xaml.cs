@@ -126,7 +126,19 @@ public partial class App : System.Windows.Application
         overviewItem.Click += (_, _) => Dispatcher.BeginInvoke(ShowOverview);
         menu.Items.Add(overviewItem);
 
+        var hideAllItem = new Forms.ToolStripMenuItem(Strings.HideAll);
+        hideAllItem.Click += (_, _) => Dispatcher.BeginInvoke(HideAllStickies);
+        menu.Items.Add(hideAllItem);
+
+        var showAllItem = new Forms.ToolStripMenuItem(Strings.ShowAll);
+        showAllItem.Click += (_, _) => Dispatcher.BeginInvoke(ShowAllStickies);
+        menu.Items.Add(showAllItem);
+
         menu.Items.Add(new Forms.ToolStripSeparator());
+
+        var aboutItem = new Forms.ToolStripMenuItem(Strings.About);
+        aboutItem.Click += (_, _) => Dispatcher.BeginInvoke(ShowAbout);
+        menu.Items.Add(aboutItem);
 
         var exitItem = new Forms.ToolStripMenuItem(Strings.Exit);
         exitItem.Click += (_, _) => Dispatcher.BeginInvoke(ExitApp);
@@ -188,6 +200,33 @@ public partial class App : System.Windows.Application
             window.Hide();
         SaveNow();
         RefreshOverview();
+    }
+
+    /// <summary>Hides every sticky without deleting anything.</summary>
+    public void HideAllStickies()
+    {
+        foreach (var note in Data.Notes)
+        {
+            note.IsVisible = false;
+            if (_windows.TryGetValue(note.Id, out var window))
+                window.Hide();
+        }
+        SaveNow();
+        RefreshOverview();
+    }
+
+    public void ShowAllStickies()
+    {
+        foreach (var note in Data.Notes.ToList())
+            ShowSticky(note, focus: false);
+        RefreshOverview();
+    }
+
+    public void ShowAbout()
+    {
+        var about = new AboutWindow();
+        about.Show();
+        about.Activate();
     }
 
     public void ConfirmDeleteSticky(StickyNote note)

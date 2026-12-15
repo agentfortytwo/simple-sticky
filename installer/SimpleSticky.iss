@@ -7,7 +7,8 @@
 AppId={{8F3A2C41-6B7D-4E9A-A1C2-5D4E6F7A8B9C}
 AppName=Sticky42
 AppVersion={#MyAppVersion}
-AppPublisher=agentfortytwo
+AppPublisher=AgentFortyTwo
+AppPublisherURL=https://www.agentfortytwo.com/
 DefaultDirName={localappdata}\Programs\SimpleSticky
 DefaultGroupName=Sticky42
 DisableProgramGroupPage=yes
@@ -39,5 +40,33 @@ Name: "{autodesktop}\Sticky42"; Filename: "{app}\SimpleSticky.exe"; Tasks: deskt
 [Run]
 Filename: "{app}\SimpleSticky.exe"; Description: "{cm:LaunchProgram,Sticky42}"; Flags: nowait postinstall skipifsilent
 
-; Note: uninstalling removes the program but intentionally keeps the user's
-; stickies in %AppData%\SimpleSticky, so reinstalling restores them.
+[Registry]
+; Remove the autostart entry the app may have created.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "SimpleSticky"; Flags: uninsdeletevalue
+
+[Code]
+// The user stays in control of their data: uninstalling deletes the
+// stickies by default, but the user can explicitly choose to keep them.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  DataDir: string;
+  DeleteData: Boolean;
+begin
+  if CurUninstallStep = usPostUninstall then
+  begin
+    DataDir := ExpandConstant('{userappdata}\SimpleSticky');
+    if DirExists(DataDir) then
+    begin
+      if UninstallSilent then
+        DeleteData := True
+      else
+        DeleteData := MsgBox(
+          'Delete your Sticky42 notes and settings as well?' + #13#10#13#10 +
+          'Choose Yes to remove all stickies from this PC.' + #13#10 +
+          'Choose No to keep them for a later reinstall.',
+          mbConfirmation, MB_YESNO or MB_DEFBUTTON1) = IDYES;
+      if DeleteData then
+        DelTree(DataDir, True, True, True);
+    end;
+  end;
+end;

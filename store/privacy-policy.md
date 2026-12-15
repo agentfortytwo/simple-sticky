@@ -24,8 +24,9 @@ browser, which is then subject to that website's privacy policy.
 
 - Delete individual notes inside the app at any time.
 - Uninstalling the Microsoft Store version removes all locally stored notes.
-- For the installer version, delete the `%AppData%\SimpleSticky` folder to
-  remove all data.
+- The installer version asks during uninstall whether to delete your notes
+  and settings (deleting is the default). You can also delete the
+  `%AppData%\SimpleSticky` folder manually at any time.
 
 ## Contact
 

@@ -30,6 +30,7 @@ public partial class StickyWindow : Window
         ColorButton.ToolTip = Strings.Color;
         PinButton.ToolTip = Strings.AlwaysOnTop;
         HideButton.ToolTip = Strings.Hide;
+        MinimizeButton.ToolTip = Strings.Hide;
 
         ApplyColor();
         RefreshLinks();
@@ -65,6 +66,7 @@ public partial class StickyWindow : Window
         ColorButton.Foreground = NoteColors.Brush(color.Text);
         MenuButton.Foreground = NoteColors.Brush(color.Text);
         HideButton.Foreground = NoteColors.Brush(color.Text);
+        MinimizeButton.Foreground = NoteColors.Brush(color.Text);
     }
 
     private void UpdatePlaceholder() =>
@@ -197,6 +199,16 @@ public partial class StickyWindow : Window
         };
         pin.Click += (_, _) => PinButton_Click(sender, e);
         menu.Items.Add(pin);
+
+        menu.Items.Add(new Separator());
+
+        var hide = new MenuItem { Header = Strings.Hide };
+        hide.Click += (_, _) => App.HideSticky(Note);
+        menu.Items.Add(hide);
+
+        var hideAll = new MenuItem { Header = Strings.HideAll };
+        hideAll.Click += (_, _) => App.HideAllStickies();
+        menu.Items.Add(hideAll);
 
         menu.Items.Add(new Separator());
 

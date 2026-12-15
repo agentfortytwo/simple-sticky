@@ -22,6 +22,9 @@ public partial class OverviewWindow : Window
         AutostartBox.Content = Strings.Autostart;
         LocalOnlyText.Text = Strings.LocalOnly;
         ExitButton.Content = Strings.Exit;
+        HideAllButton.Content = Strings.HideAll;
+        ShowAllButton.Content = Strings.ShowAll;
+        AboutButton.Content = Strings.About;
         _loading = false;
     }
 
@@ -164,6 +167,15 @@ public partial class OverviewWindow : Window
     }
 
     private void ExitButton_Click(object sender, RoutedEventArgs e) => App.ExitApp();
+
+    private void HideAllButton_Click(object sender, RoutedEventArgs e) =>
+        App.HideAllStickies();
+
+    private void ShowAllButton_Click(object sender, RoutedEventArgs e) =>
+        App.ShowAllStickies();
+
+    private void AboutButton_Click(object sender, RoutedEventArgs e) =>
+        App.ShowAbout();
 
     private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {

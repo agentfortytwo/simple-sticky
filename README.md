@@ -15,7 +15,8 @@ just stickies that stay until you delete them.
   color and always-on-top, and reopen after a restart. The `X` only hides a
   sticky — deleting is always explicit, via the menu, with confirmation.
 - **Overview:** All stickies with search, reachable from the tray icon or the
-  sticky menu.
+  sticky menu. Hide a single sticky with the minimize button, or hide and
+  show all stickies at once from the tray menu or overview.
 - **Background operation:** Runs in the system tray, with optional autostart
   with Windows (configurable in the overview).
 - **Design:** Clean and modern, seven muted colors per sticky.
@@ -40,9 +41,10 @@ listing texts and the privacy policy are in [`store/STORE.md`](store/STORE.md).
 
 All stickies and settings live locally in
 `%AppData%\SimpleSticky\data.json`. The app sends nothing over the network;
-only clicking a link opens your browser. Uninstalling the installer version
-keeps your stickies, so reinstalling restores them. For the Store version,
-Windows removes the data on uninstall.
+only clicking a link opens your browser. Uninstalling asks whether to delete
+your stickies and settings too (deleting is the default), so you stay in
+control of your data. For the Store version, Windows removes the data on
+uninstall.
 
 ## Build it yourself
 

@@ -21,6 +21,8 @@ too much.
   restart, and stay until you explicitly delete them. The X only hides a
   sticky.
 - **Overview with search:** All your stickies at a glance, searchable.
+- **Hide when you need a clear screen:** Minimize a single sticky or hide
+  all stickies at once; nothing is deleted.
 - **Seven calm colors** and a per-sticky always-on-top toggle.
 - **Private by design:** No account, no cloud, no tracking. All data lives
   locally on your device.

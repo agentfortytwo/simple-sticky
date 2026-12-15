@@ -27,12 +27,14 @@
                         <Button x:Name="ColorButton" Style="{StaticResource IconButton}"
                                 Content="◐" Click="ColorButton_Click" />
                         <Button x:Name="PinButton" Style="{StaticResource IconButton}"
-                                Content="⌖" Click="PinButton_Click" />
+                                Content="📌" FontSize="13" Click="PinButton_Click" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                 VerticalAlignment="Center" Margin="0,0,6,0">
                         <Button x:Name="MenuButton" Style="{StaticResource IconButton}"
                                 Content="⋯" Click="MenuButton_Click" />
+                        <Button x:Name="MinimizeButton" Style="{StaticResource IconButton}"
+                                Content="–" FontSize="16" Click="HideButton_Click" />
                         <Button x:Name="HideButton" Style="{StaticResource IconButton}"
                                 Content="✕" FontSize="12" Click="HideButton_Click" />
                     </StackPanel>
