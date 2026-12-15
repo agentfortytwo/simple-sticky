@@ -14,7 +14,8 @@ Sticky42 is the sticky-notes app for everyone who finds other note apps
 too much.
 
 - **One shortcut is enough:** Ctrl+Alt+N (customizable) opens a new sticky
-  from anywhere — even while the app only runs in the background.
+  from anywhere — even while the app only runs in the background. A single
+  click on the tray icon does the same; double-click opens the overview.
 - **Text and links:** Just start typing. Links are detected automatically
   and open with a click.
 - **Nothing gets lost:** Stickies remember position and size, reopen after a
