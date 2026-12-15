@@ -63,14 +63,18 @@
                           Unchecked="AutostartBox_Changed" />
 
                 <Grid Margin="0,12,0,0">
-                    <TextBlock x:Name="LocalOnlyText" FontSize="12"
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="LocalOnlyText" Grid.Column="0" FontSize="12"
                                Foreground="#8E8E93" VerticalAlignment="Center" />
-                    <Button x:Name="AboutButton" HorizontalAlignment="Right"
-                            Margin="0,0,70,0"
+                    <Button x:Name="AboutButton" Grid.Column="1"
                             Padding="10,5" FontSize="12" Background="Transparent"
                             BorderThickness="0" Foreground="#007AFF"
                             Cursor="Hand" Click="AboutButton_Click" />
-                    <Button x:Name="ExitButton" HorizontalAlignment="Right"
+                    <Button x:Name="ExitButton" Grid.Column="2" Margin="8,0,0,0"
                             Padding="10,5" FontSize="12" Background="Transparent"
                             BorderThickness="0" Foreground="#D70015"
                             Cursor="Hand" Click="ExitButton_Click" />
