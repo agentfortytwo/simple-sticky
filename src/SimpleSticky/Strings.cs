@@ -23,6 +23,8 @@ public static class Strings
     public static string HotkeyLabel => "Keyboard shortcut for a new sticky:";
     public static string HotkeyHint =>
         "Click the field and press the combination you want (with Ctrl, Alt or Win).";
+    public static string ClipboardHotkeyHint(string hotkey) =>
+        $"{hotkey} creates a new sticky from the clipboard text.";
     public static string HotkeyTaken =>
         "This combination is already used by another program.";
     public static string LocalOnly => "All stickies stay locally on this PC.";

@@ -19,6 +19,8 @@ public partial class OverviewWindow : Window
         SearchPlaceholder.Text = Strings.Search;
         HotkeyLabel.Text = Strings.HotkeyLabel;
         HotkeyHint.Text = Strings.HotkeyHint;
+        ClipboardHotkeyHint.Text = Strings.ClipboardHotkeyHint(
+            App.Data.Settings.ClipboardHotkey.Display);
         AutostartBox.Content = Strings.Autostart;
         LocalOnlyText.Text = Strings.LocalOnly;
         ExitButton.Content = Strings.Exit;
