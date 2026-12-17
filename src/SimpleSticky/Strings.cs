@@ -23,8 +23,8 @@ public static class Strings
     public static string HotkeyLabel => "Keyboard shortcut for a new sticky:";
     public static string HotkeyHint =>
         "Click the field and press the combination you want (with Ctrl, Alt or Win).";
-    public static string ClipboardHotkeyHint(string hotkey) =>
-        $"{hotkey} creates a new sticky from the clipboard text.";
+    public static string ClipboardHotkeyLabel =>
+        "Keyboard shortcut for a new sticky from the clipboard:";
     public static string HotkeyTaken =>
         "This combination is already used by another program.";
     public static string LocalOnly => "All stickies stay locally on this PC.";
@@ -32,8 +32,8 @@ public static class Strings
     public static string TrayTip(string hotkey) =>
         $"Sticky42 is running in the background. {hotkey} creates a new sticky.";
 
-    public static string WelcomeText(string hotkey) =>
-        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• Ctrl + Alt + V creates a sticky from the clipboard text.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
+    public static string WelcomeText(string hotkey, string clipboardHotkey) =>
+        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• {clipboardHotkey} creates a sticky from the clipboard text.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
 
     public static string HideAll => "Hide all stickies";
     public static string ShowAll => "Show all stickies";

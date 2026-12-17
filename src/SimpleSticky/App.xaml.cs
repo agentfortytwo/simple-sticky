@@ -95,7 +95,8 @@ public partial class App : System.Windows.Application
         {
             var welcome = new StickyNote
             {
-                Text = Strings.WelcomeText(Data.Settings.Hotkey.Display),
+                Text = Strings.WelcomeText(Data.Settings.Hotkey.Display,
+                    Data.Settings.ClipboardHotkey.Display),
                 Left = SystemParameters.WorkArea.Width / 2 - 160,
                 Top = SystemParameters.WorkArea.Height / 2 - 180,
                 Width = 340,
@@ -322,28 +323,42 @@ public partial class App : System.Windows.Application
             _overview.Refresh();
     }
 
-    public bool TrySetHotkey(HotkeySettings candidate)
+    public bool TrySetHotkey(HotkeySettings candidate) =>
+        TrySetHotkey(candidate, clipboard: false);
+
+    public bool TrySetClipboardHotkey(HotkeySettings candidate) =>
+        TrySetHotkey(candidate, clipboard: true);
+
+    private bool TrySetHotkey(HotkeySettings candidate, bool clipboard)
     {
-        // The clipboard shortcut stays fixed, so it cannot be reused here.
-        var clipboard = Data.Settings.ClipboardHotkey;
-        if (candidate.Ctrl == clipboard.Ctrl &&
-            candidate.Alt == clipboard.Alt &&
-            candidate.Shift == clipboard.Shift &&
-            candidate.Win == clipboard.Win &&
-            candidate.VirtualKey == clipboard.VirtualKey)
+        // The two shortcuts must not collide with each other.
+        var other = clipboard
+            ? Data.Settings.Hotkey
+            : Data.Settings.ClipboardHotkey;
+        if (SameHotkey(candidate, other))
             return false;
 
-        var previous = Data.Settings.Hotkey;
-        if (!_hotkey.Register(candidate))
+        var hotkey = clipboard ? _clipboardHotkey : _hotkey;
+        var previous = clipboard
+            ? Data.Settings.ClipboardHotkey
+            : Data.Settings.Hotkey;
+        if (!hotkey.Register(candidate))
         {
-            _hotkey.Register(previous);
+            hotkey.Register(previous);
             return false;
         }
-        Data.Settings.Hotkey = candidate;
+        if (clipboard)
+            Data.Settings.ClipboardHotkey = candidate;
+        else
+            Data.Settings.Hotkey = candidate;
         SaveNow();
         CreateTrayIconRefresh();
         return true;
     }
+
+    private static bool SameHotkey(HotkeySettings a, HotkeySettings b) =>
+        a.Ctrl == b.Ctrl && a.Alt == b.Alt && a.Shift == b.Shift &&
+        a.Win == b.Win && a.VirtualKey == b.VirtualKey;
 
     private void CreateTrayIconRefresh()
     {

@@ -54,6 +54,12 @@
                          PreviewKeyDown="HotkeyBox_PreviewKeyDown" />
                 <TextBlock x:Name="HotkeyHint" Margin="0,5,0,0" FontSize="12"
                            Foreground="#8E8E93" TextWrapping="Wrap" />
+                <TextBlock x:Name="ClipboardHotkeyLabel" Margin="0,14,0,0" FontSize="13"
+                           FontFamily="Segoe UI Semibold" Foreground="#1C1C1E" />
+                <TextBox x:Name="ClipboardHotkeyBox" Margin="0,6,0,0" FontSize="14"
+                         Padding="10,6" IsReadOnly="True" Cursor="Hand"
+                         BorderBrush="#D8D8DC" BorderThickness="1"
+                         PreviewKeyDown="ClipboardHotkeyBox_PreviewKeyDown" />
                 <TextBlock x:Name="ClipboardHotkeyHint" Margin="0,5,0,0" FontSize="12"
                            Foreground="#8E8E93" TextWrapping="Wrap" />
                 <TextBlock x:Name="HotkeyError" Margin="0,5,0,0" FontSize="12"

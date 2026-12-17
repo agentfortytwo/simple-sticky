@@ -19,8 +19,8 @@ public partial class OverviewWindow : Window
         SearchPlaceholder.Text = Strings.Search;
         HotkeyLabel.Text = Strings.HotkeyLabel;
         HotkeyHint.Text = Strings.HotkeyHint;
-        ClipboardHotkeyHint.Text = Strings.ClipboardHotkeyHint(
-            App.Data.Settings.ClipboardHotkey.Display);
+        ClipboardHotkeyLabel.Text = Strings.ClipboardHotkeyLabel;
+        ClipboardHotkeyHint.Text = Strings.HotkeyHint;
         AutostartBox.Content = Strings.Autostart;
         LocalOnlyText.Text = Strings.LocalOnly;
         ExitButton.Content = Strings.Exit;
@@ -35,6 +35,7 @@ public partial class OverviewWindow : Window
     public void Refresh()
     {
         HotkeyBox.Text = App.Data.Settings.Hotkey.Display;
+        ClipboardHotkeyBox.Text = App.Data.Settings.ClipboardHotkey.Display;
         _loading = true;
         AutostartBox.IsChecked = App.Data.Settings.Autostart;
         _loading = false;
@@ -179,7 +180,13 @@ public partial class OverviewWindow : Window
     private void AboutButton_Click(object sender, RoutedEventArgs e) =>
         App.ShowAbout();
 
-    private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e) =>
+        HandleHotkeyKeyDown(e, clipboard: false);
+
+    private void ClipboardHotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e) =>
+        HandleHotkeyKeyDown(e, clipboard: true);
+
+    private void HandleHotkeyKeyDown(KeyEventArgs e, bool clipboard)
     {
         e.Handled = true;
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
@@ -206,16 +213,22 @@ public partial class OverviewWindow : Window
             return;
         }
 
-        if (App.TrySetHotkey(candidate))
+        var box = clipboard ? ClipboardHotkeyBox : HotkeyBox;
+        var applied = clipboard
+            ? App.TrySetClipboardHotkey(candidate)
+            : App.TrySetHotkey(candidate);
+        if (applied)
         {
             HotkeyError.Visibility = Visibility.Collapsed;
-            HotkeyBox.Text = candidate.Display;
+            box.Text = candidate.Display;
         }
         else
         {
             HotkeyError.Text = Strings.HotkeyTaken;
             HotkeyError.Visibility = Visibility.Visible;
-            HotkeyBox.Text = App.Data.Settings.Hotkey.Display;
+            box.Text = (clipboard
+                ? App.Data.Settings.ClipboardHotkey
+                : App.Data.Settings.Hotkey).Display;
         }
     }
 
