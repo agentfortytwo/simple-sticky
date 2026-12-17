@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>SimpleSticky</AssemblyName>
     <RootNamespace>SimpleSticky</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>Sticky42</Product>
     <Description>Very simple sticky notes for Windows.</Description>
     <!-- Allows compiling the Windows target on non-Windows machines too. -->

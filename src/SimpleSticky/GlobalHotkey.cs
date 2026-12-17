@@ -8,7 +8,7 @@ namespace SimpleSticky;
 public sealed class GlobalHotkey : IDisposable
 {
     private const int WmHotkey = 0x0312;
-    private const int HotkeyId = 0x5353; // "SS"
+    private readonly int _hotkeyId;
     private const uint ModAlt = 0x0001;
     private const uint ModControl = 0x0002;
     private const uint ModShift = 0x0004;
@@ -17,6 +17,11 @@ public sealed class GlobalHotkey : IDisposable
 
     private HwndSource? _source;
     private bool _registered;
+
+    public GlobalHotkey(int hotkeyId = 0x5353) // "SS"
+    {
+        _hotkeyId = hotkeyId;
+    }
 
     public event Action? Pressed;
 
@@ -31,7 +36,7 @@ public sealed class GlobalHotkey : IDisposable
         if (settings.Shift) modifiers |= ModShift;
         if (settings.Win) modifiers |= ModWin;
 
-        _registered = RegisterHotKey(_source!.Handle, HotkeyId, modifiers,
+        _registered = RegisterHotKey(_source!.Handle, _hotkeyId, modifiers,
             (uint)settings.VirtualKey);
         return _registered;
     }
@@ -39,7 +44,7 @@ public sealed class GlobalHotkey : IDisposable
     public void Unregister()
     {
         if (_registered && _source is not null)
-            UnregisterHotKey(_source.Handle, HotkeyId);
+            UnregisterHotKey(_source.Handle, _hotkeyId);
         _registered = false;
     }
 
@@ -61,7 +66,7 @@ public sealed class GlobalHotkey : IDisposable
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam,
         ref bool handled)
     {
-        if (msg == WmHotkey && wParam.ToInt32() == HotkeyId)
+        if (msg == WmHotkey && wParam.ToInt32() == _hotkeyId)
         {
             handled = true;
             Pressed?.Invoke();

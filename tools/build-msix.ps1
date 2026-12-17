@@ -21,7 +21,7 @@
   Four-part package version. The last part must be 0 (reserved by the Store).
 #>
 param(
-    [string]$Version = '0.1.0.0',
+    [string]$Version = '0.1.1.0',
     [string]$Configuration = 'Release'
 )
 

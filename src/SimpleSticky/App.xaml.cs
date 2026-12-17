@@ -14,6 +14,7 @@ public partial class App : System.Windows.Application
     private readonly Dictionary<Guid, StickyWindow> _windows = new();
     private JsonStore<AppData> _store = null!;
     private GlobalHotkey _hotkey = null!;
+    private GlobalHotkey _clipboardHotkey = null!;
     private Forms.NotifyIcon? _tray;
     private OverviewWindow? _overview;
     private DispatcherTimer? _saveTimer;
@@ -64,6 +65,11 @@ public partial class App : System.Windows.Application
         Data = _store.Load();
         Data.Settings ??= new AppSettings();
         Data.Settings.Hotkey ??= new HotkeySettings();
+        Data.Settings.ClipboardHotkey ??= new HotkeySettings
+        {
+            Key = "V",
+            VirtualKey = 0x56
+        };
         Data.Notes ??= new List<StickyNote>();
 
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -76,6 +82,11 @@ public partial class App : System.Windows.Application
         _hotkey = new GlobalHotkey();
         _hotkey.Pressed += () => Dispatcher.BeginInvoke(() => CreateSticky());
         _hotkey.Register(Data.Settings.Hotkey);
+
+        _clipboardHotkey = new GlobalHotkey(0x5354); // "ST"
+        _clipboardHotkey.Pressed += () =>
+            Dispatcher.BeginInvoke(() => CreateStickyFromClipboard());
+        _clipboardHotkey.Register(Data.Settings.ClipboardHotkey);
 
         Autostart.Apply(Data.Settings.Autostart);
         CreateTrayIcon();
@@ -122,6 +133,12 @@ public partial class App : System.Windows.Application
             $"{Strings.NewSticky}  ({Data.Settings.Hotkey.Display})");
         newItem.Click += (_, _) => Dispatcher.BeginInvoke(() => CreateSticky());
         menu.Items.Add(newItem);
+
+        var clipboardItem = new Forms.ToolStripMenuItem(
+            $"{Strings.NewStickyFromClipboard}  ({Data.Settings.ClipboardHotkey.Display})");
+        clipboardItem.Click += (_, _) =>
+            Dispatcher.BeginInvoke(() => CreateStickyFromClipboard());
+        menu.Items.Add(clipboardItem);
 
         var overviewItem = new Forms.ToolStripMenuItem(Strings.AllStickies);
         overviewItem.Click += (_, _) => Dispatcher.BeginInvoke(ShowOverview);
@@ -179,12 +196,29 @@ public partial class App : System.Windows.Application
         };
     }
 
-    public StickyWindow CreateSticky()
+    public StickyWindow CreateStickyFromClipboard()
+    {
+        string? text = null;
+        try
+        {
+            if (System.Windows.Clipboard.ContainsText())
+                text = System.Windows.Clipboard.GetText();
+        }
+        catch
+        {
+            // The clipboard can be locked by another app; fall back to
+            // an empty sticky instead of failing.
+        }
+        return CreateSticky(string.IsNullOrWhiteSpace(text) ? null : text);
+    }
+
+    public StickyWindow CreateSticky(string? initialText = null)
     {
         // Cascade new stickies so they don't stack exactly on top of each other.
         var offset = (Data.Notes.Count % 8) * 28;
         var note = new StickyNote
         {
+            Text = initialText ?? string.Empty,
             Left = Math.Min(SystemParameters.WorkArea.Width - 360, 140 + offset),
             Top = Math.Min(SystemParameters.WorkArea.Height - 360, 120 + offset)
         };
@@ -290,6 +324,15 @@ public partial class App : System.Windows.Application
 
     public bool TrySetHotkey(HotkeySettings candidate)
     {
+        // The clipboard shortcut stays fixed, so it cannot be reused here.
+        var clipboard = Data.Settings.ClipboardHotkey;
+        if (candidate.Ctrl == clipboard.Ctrl &&
+            candidate.Alt == clipboard.Alt &&
+            candidate.Shift == clipboard.Shift &&
+            candidate.Win == clipboard.Win &&
+            candidate.VirtualKey == clipboard.VirtualKey)
+            return false;
+
         var previous = Data.Settings.Hotkey;
         if (!_hotkey.Register(candidate))
         {
@@ -345,6 +388,7 @@ public partial class App : System.Windows.Application
         IsExiting = true;
         SaveNow();
         _hotkey?.Dispose();
+        _clipboardHotkey?.Dispose();
         if (_tray is not null)
         {
             _tray.Visible = false;

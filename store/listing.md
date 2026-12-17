@@ -16,6 +16,8 @@ too much.
 - **One shortcut is enough:** Ctrl+Alt+N (customizable) opens a new sticky
   from anywhere — even while the app only runs in the background. A single
   click on the tray icon does the same; double-click opens the overview.
+- **Straight from the clipboard:** Ctrl+Alt+V turns the copied text into a
+  new sticky, links included.
 - **Text and links:** Just start typing. Links are detected automatically
   and open with a click.
 - **Nothing gets lost:** Stickies remember position and size, reopen after a
@@ -29,5 +31,5 @@ too much.
   locally on your device.
 - **Quiet in the background:** Tray icon and optional autostart.
 
-**Search terms:** sticky notes, notes, memo, reminder, desktop notes,
-quick notes, post-it
+**Search terms:** sticky notes, notes, memo, desktop notes, quick notes, post-it,
+note taking

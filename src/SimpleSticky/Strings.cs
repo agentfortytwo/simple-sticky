@@ -4,6 +4,7 @@ namespace SimpleSticky;
 public static class Strings
 {
     public static string NewSticky => "New sticky";
+    public static string NewStickyFromClipboard => "New sticky from clipboard";
     public static string Overview => "Overview";
     public static string AllStickies => "All stickies";
     public static string Search => "Search…";
@@ -30,7 +31,7 @@ public static class Strings
         $"Sticky42 is running in the background. {hotkey} creates a new sticky.";
 
     public static string WelcomeText(string hotkey) =>
-        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
+        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• Ctrl + Alt + V creates a sticky from the clipboard text.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
 
     public static string HideAll => "Hide all stickies";
     public static string ShowAll => "Show all stickies";

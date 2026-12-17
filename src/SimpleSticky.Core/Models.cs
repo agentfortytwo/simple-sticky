@@ -9,6 +9,11 @@ public sealed class AppData
 public sealed class AppSettings
 {
     public HotkeySettings Hotkey { get; set; } = new();
+    public HotkeySettings ClipboardHotkey { get; set; } = new()
+    {
+        Key = "V",
+        VirtualKey = 0x56
+    };
     public bool Autostart { get; set; } = true;
 }
 

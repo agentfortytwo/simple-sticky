@@ -8,6 +8,8 @@ just stickies that stay until you delete them.
 - **New sticky via keyboard shortcut:** `Ctrl + Alt + N` works anywhere in
   Windows, even while the app only runs in the background. The shortcut can be
   changed in the overview.
+- **Sticky from clipboard:** `Ctrl + Alt + V` creates a new sticky with the
+  current clipboard text already inserted.
 - **Text & links:** Just start typing. Links (`https://…` or `www.…`) are
   detected automatically, appear as buttons below the text, and can also be
   opened with `Ctrl + click` directly in the text.

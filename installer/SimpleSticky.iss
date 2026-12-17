@@ -1,6 +1,6 @@
 ; Sticky42 installer — per-user, no admin rights required.
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.0"
+  #define MyAppVersion "0.1.1"
 #endif
 
 [Setup]
