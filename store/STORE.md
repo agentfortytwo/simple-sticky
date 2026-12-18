@@ -23,7 +23,7 @@ certificate is required and users see no SmartScreen warning.
 ## Build the package
 
 ```powershell
-./tools/build-msix.ps1            # -> artifacts/Sticky42_0.1.0.0_x64.msix
+./tools/build-msix.ps1            # -> artifacts/Sticky42_0.1.1.0_x64.msix
 ```
 
 The GitHub Actions workflow also produces the `.msix` in the `SimpleSticky`
@@ -63,7 +63,10 @@ Paste this into the submission so the reviewer understands the app:
 > Sticky42 is a local sticky-notes app. It has no account, no sign-in
 > and makes no network requests; all notes are stored locally on the device.
 > Press Ctrl+Alt+N anywhere in Windows to create a new sticky (global hotkey,
-> changeable in the overview window). The app runs in the system tray;
+> changeable in the overview window). Ctrl+Alt+V creates a sticky from the
+> currently selected text (simulated Ctrl+C, clipboard restored afterwards)
+> or, with nothing selected, from the clipboard text. The app runs in the
+> system tray;
 > closing a sticky with X only hides it, deletion is explicit and asks for
 > confirmation. Links in notes open in the default browser.
 >

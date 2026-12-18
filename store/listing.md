@@ -33,5 +33,13 @@ too much.
   locally on your device.
 - **Quiet in the background:** Tray icon and optional autostart.
 
+**What's new in this version (0.1.1):**
+New: Select text anywhere and press Ctrl+Alt+V to turn it into a sticky —
+with nothing selected, the clipboard text is used, and your clipboard stays
+unchanged. Both shortcuts can now be customized in the overview. Stickies
+also get a trash icon in their header for quicker deleting, and the delete
+confirmation now appears right at the sticky instead of in the middle of
+the screen.
+
 **Search terms:** sticky notes, notes, memo, desktop notes, quick notes, post-it,
 note taking

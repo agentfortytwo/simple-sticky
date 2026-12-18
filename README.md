@@ -14,6 +14,8 @@ just stickies that stay until you delete them.
 - **Text & links:** Just start typing. Links (`https://…` or `www.…`) are
   detected automatically, appear as buttons below the text, and can also be
   opened with `Ctrl + click` directly in the text.
+- **Quick delete:** A trash icon in each sticky header deletes it after a
+  confirmation that appears right at the sticky.
 - **Nothing gets lost:** Stickies are stored locally, remember position, size,
   color and always-on-top, and reopen after a restart. The `X` only hides a
   sticky — deleting is always explicit, via the menu, with confirmation.
