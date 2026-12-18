@@ -148,6 +148,9 @@ public partial class StickyWindow : Window
 
     private void HideButton_Click(object sender, RoutedEventArgs e) => App.HideSticky(Note);
 
+    private void DeleteButton_Click(object sender, RoutedEventArgs e) =>
+        App.ConfirmDeleteSticky(Note);
+
     private void PinButton_Click(object sender, RoutedEventArgs e)
     {
         Note.AlwaysOnTop = !Note.AlwaysOnTop;

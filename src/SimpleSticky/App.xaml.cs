@@ -297,11 +297,21 @@ public partial class App : System.Windows.Application
 
     public void ConfirmDeleteSticky(StickyNote note)
     {
-        var result = System.Windows.MessageBox.Show(
-            Strings.DeleteConfirm, "Sticky42",
-            MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (result != MessageBoxResult.Yes)
-            return;
+        // Confirmation appears right over the sticky, not screen-center.
+        if (_windows.TryGetValue(note.Id, out var owner) && owner.IsVisible)
+        {
+            var dialog = new ConfirmDeleteWindow(owner);
+            if (dialog.ShowDialog() != true)
+                return;
+        }
+        else
+        {
+            var result = System.Windows.MessageBox.Show(
+                Strings.DeleteConfirm, "Sticky42",
+                MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes)
+                return;
+        }
 
         Data.Notes.Remove(note);
         if (_windows.TryGetValue(note.Id, out var window))

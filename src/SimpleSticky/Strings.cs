@@ -17,6 +17,8 @@ public static class Strings
     public static string Hide => "Hide";
     public static string Delete => "Delete";
     public static string DeleteConfirm => "Permanently delete this sticky?";
+    public static string Yes => "Yes";
+    public static string No => "No";
     public static string AlwaysOnTop => "Always on top";
     public static string Color => "Color";
     public static string Exit => "Quit Sticky42";

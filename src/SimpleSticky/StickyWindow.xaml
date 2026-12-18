@@ -31,6 +31,8 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                 VerticalAlignment="Center" Margin="0,0,6,0">
+                        <Button x:Name="DeleteButton" Style="{StaticResource IconButton}"
+                                Content="🗑️" FontSize="13" Click="DeleteButton_Click" />
                         <Button x:Name="MenuButton" Style="{StaticResource IconButton}"
                                 Content="⋯" Click="MenuButton_Click" />
                         <Button x:Name="MinimizeButton" Style="{StaticResource IconButton}"
