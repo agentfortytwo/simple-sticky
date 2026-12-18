@@ -4,7 +4,8 @@ namespace SimpleSticky;
 public static class Strings
 {
     public static string NewSticky => "New sticky";
-    public static string NewStickyFromClipboard => "New sticky from clipboard";
+    public static string NewStickyFromClipboard =>
+        "New sticky from selection / clipboard";
     public static string Overview => "Overview";
     public static string AllStickies => "All stickies";
     public static string Search => "Search…";
@@ -24,7 +25,7 @@ public static class Strings
     public static string HotkeyHint =>
         "Click the field and press the combination you want (with Ctrl, Alt or Win).";
     public static string ClipboardHotkeyLabel =>
-        "Keyboard shortcut for a new sticky from the clipboard:";
+        "Keyboard shortcut for a new sticky from selected text / clipboard:";
     public static string HotkeyTaken =>
         "This combination is already used by another program.";
     public static string LocalOnly => "All stickies stay locally on this PC.";
@@ -33,7 +34,7 @@ public static class Strings
         $"Sticky42 is running in the background. {hotkey} creates a new sticky.";
 
     public static string WelcomeText(string hotkey, string clipboardHotkey) =>
-        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• {clipboardHotkey} creates a sticky from the clipboard text.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
+        $"Welcome to Sticky42!\n\n• {hotkey} creates a new sticky anytime.\n• {clipboardHotkey} creates a sticky from selected text or the clipboard.\n• Just type text and links – links appear as buttons below.\n• The X only hides a sticky; deleting happens via the menu.\n• Everything stays saved until you delete it.";
 
     public static string HideAll => "Hide all stickies";
     public static string ShowAll => "Show all stickies";

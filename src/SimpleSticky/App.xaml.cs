@@ -197,20 +197,26 @@ public partial class App : System.Windows.Application
         };
     }
 
-    public StickyWindow CreateStickyFromClipboard()
+    public async void CreateStickyFromClipboard()
     {
-        string? text = null;
-        try
+        // First try the text selected in the foreground app (simulated
+        // Ctrl+C, clipboard restored afterwards). When nothing is
+        // selected, fall back to the current clipboard text.
+        var text = await SelectionCapture.CaptureSelectedTextAsync();
+        if (text is null)
         {
-            if (System.Windows.Clipboard.ContainsText())
-                text = System.Windows.Clipboard.GetText();
+            try
+            {
+                if (System.Windows.Clipboard.ContainsText())
+                    text = System.Windows.Clipboard.GetText();
+            }
+            catch
+            {
+                // The clipboard can be locked by another app; fall back to
+                // an empty sticky instead of failing.
+            }
         }
-        catch
-        {
-            // The clipboard can be locked by another app; fall back to
-            // an empty sticky instead of failing.
-        }
-        return CreateSticky(string.IsNullOrWhiteSpace(text) ? null : text);
+        CreateSticky(string.IsNullOrWhiteSpace(text) ? null : text);
     }
 
     public StickyWindow CreateSticky(string? initialText = null)

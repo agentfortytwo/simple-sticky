@@ -16,8 +16,10 @@ too much.
 - **One shortcut is enough:** Ctrl+Alt+N (customizable) opens a new sticky
   from anywhere — even while the app only runs in the background. A single
   click on the tray icon does the same; double-click opens the overview.
-- **Straight from the clipboard:** Ctrl+Alt+V turns the copied text into a
-  new sticky, links included.
+- **Straight from the selection:** Select text anywhere and press
+  Ctrl+Alt+V (customizable) to turn it into a sticky, links included. With
+  nothing selected, the clipboard text is used; your clipboard stays
+  unchanged either way.
 - **Text and links:** Just start typing. Links are detected automatically
   and open with a click.
 - **Nothing gets lost:** Stickies remember position and size, reopen after a
