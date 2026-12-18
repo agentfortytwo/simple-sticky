@@ -295,10 +295,19 @@ public partial class App : System.Windows.Application
         about.Activate();
     }
 
-    public void ConfirmDeleteSticky(StickyNote note)
+    public void ConfirmDeleteSticky(StickyNote note, Window? anchor = null)
     {
-        // Confirmation appears right over the sticky, not screen-center.
-        if (_windows.TryGetValue(note.Id, out var owner) && owner.IsVisible)
+        // Confirmation appears right over the sticky (or over the window
+        // the delete was triggered from, e.g. the overview), never in the
+        // middle of the screen.
+        Window? owner = anchor;
+        if (owner is null &&
+            _windows.TryGetValue(note.Id, out var sticky) && sticky.IsVisible)
+            owner = sticky;
+        if (owner is null && _overview is { IsVisible: true })
+            owner = _overview;
+
+        if (owner is not null)
         {
             var dialog = new ConfirmDeleteWindow(owner);
             if (dialog.ShowDialog() != true)

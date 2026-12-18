@@ -138,7 +138,7 @@ public partial class OverviewWindow : Window
         delete.Click += (_, e) =>
         {
             e.Handled = true;
-            App.ConfirmDeleteSticky(note);
+            App.ConfirmDeleteSticky(note, anchor: this);
         };
         Grid.SetColumn(delete, 2);
         grid.Children.Add(delete);
